@@ -1,0 +1,21 @@
+WHEN TO USE THIS (AND WHEN NOT TO)
+
+Use this when you have a table or list of numbers that MUST be rounded to 
+whole numbers (or fixed increments like $0.01 or 5 units), AND every row, 
+column, and grand total has to still add up after rounding.
+
+You actually need this when:
+1. Financial & Tax Tables: Rounding line items to cents or whole dollars 
+   where subtotals and grand totals must match across both rows and columns.
+2. Percentage Breakdowns: Turning messy floats into clean integers that 
+   sum to 100% across a 2D breakdown without a "+/- 1% rounding error" disclaimer.
+3. Resource & Budget Allocation: Splitting a fixed number of discrete items 
+   (servers, seats, inventory units) across teams and regions simultaneously.
+4. Public Stats / Privacy Tables: Rounding small counts to multiples of 5 or 10 
+   (to hide individual identities) without breaking the published row/column sums.
+
+Do NOT use this when:
+- You just have a single flat list of numbers (use basic largest-remainder rounding).
+- You don't care if displayed totals are off by 1 from the sum of the rows.
+- You have a 3D+ hypercube of constraints (2D is fast and exact via network flow; 
+  3D+ is NP-hard and falls back to a slower solver).
